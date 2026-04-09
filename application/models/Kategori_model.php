@@ -14,10 +14,21 @@ class Kategori_model extends CI_Model {
     }
 
     public function getDetail($id){
+        if(!$this->db->table_exists('kategori')) return null;
         return $this->db->where('ID_KATEGORI', $id)->get('kategori')->row();
     }
 
     public function insert(){
+        // Pastikan tabel kategori ada
+        if(!$this->db->table_exists('kategori')){
+            $this->db->query("CREATE TABLE IF NOT EXISTS `kategori` (
+                `ID_KATEGORI` varchar(10) NOT NULL,
+                `NAMA_KATEGORI` varchar(100) DEFAULT NULL,
+                `KETERANGAN` text DEFAULT NULL,
+                `D_CREATED` date DEFAULT NULL,
+                PRIMARY KEY (`ID_KATEGORI`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;");
+        }
         $data = array(
             'ID_KATEGORI'   => $this->generateID(),
             'NAMA_KATEGORI' => $this->input->post('nama_kategori'),
@@ -28,6 +39,7 @@ class Kategori_model extends CI_Model {
     }
 
     public function update($id){
+        if(!$this->db->table_exists('kategori')) return false;
         $data = array(
             'NAMA_KATEGORI' => $this->input->post('nama_kategori'),
             'KETERANGAN'    => $this->input->post('keterangan')
@@ -37,16 +49,17 @@ class Kategori_model extends CI_Model {
     }
 
     public function delete($id){
+        if(!$this->db->table_exists('kategori')) return false;
         $this->db->where('ID_KATEGORI', $id)->delete('kategori');
         return $this->db->affected_rows() > 0;
     }
 
     public function checkAvailability($id){
+        if(!$this->db->table_exists('kategori')) return false;
         return $this->db->where('ID_KATEGORI', $id)->get('kategori')->num_rows() > 0;
     }
 
-    public function generateID(){
-        $query = $this->db->order_by('ID_KATEGORI','DESC')->limit(1)->get('kategori')->row('ID_KATEGORI');
+    public function generateID(){        if(!$this->db->table_exists('kategori')) return 'KTG001';        $query = $this->db->order_by('ID_KATEGORI','DESC')->limit(1)->get('kategori')->row('ID_KATEGORI');
         $lastNo = $query !== null ? (int) substr($query, 3) : 0;
         return 'KAT' . sprintf('%03d', $lastNo + 1);
     }

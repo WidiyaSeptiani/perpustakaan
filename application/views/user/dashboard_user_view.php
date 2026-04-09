@@ -73,7 +73,7 @@
         </tr></thead>
         <tbody>
         <?php foreach($aktifList as $p): ?>
-        <?php $batas = date("Y-m-d", strtotime("+7 day", strtotime($p->TGL_PINJAM))); $terlambat = (strtotime(date("Y-m-d")) > strtotime($batas)); ?>
+        <?php $batas = !empty($p->TGL_BATAS_KEMBALI) ? $p->TGL_BATAS_KEMBALI : date("Y-m-d", strtotime("+7 day", strtotime($p->TGL_PINJAM))); $terlambat = (strtotime(date("Y-m-d")) > strtotime($batas)); ?>
         <tr>
             <td style="font-size:13px;"><?php echo $p->TITLE ?></td>
             <td style="font-size:13px;"><?php echo date("d/m/Y", strtotime($p->TGL_PINJAM)) ?></td>

@@ -53,7 +53,7 @@ class User extends CI_Controller {
     }
 
     public function doRegister(){
-        if(!$this->input->post('do_register')){
+        if(!$this->input->post('register')){
             redirect('login');
             return;
         }
@@ -210,6 +210,103 @@ class User extends CI_Controller {
         $this->load->view('user/template_user_view', $data + array('content_view'=>'user/peminjaman_user_view'));
     }
 
+    public function ajukanKembali(){
+        $this->cekLogin();
+        $id_pinjam  = $this->input->get('id');
+        $id_anggota = $this->session->userdata('user_id');
+
+        // Pastikan kolom STATS bisa terima nilai baru
+        $this->db->query("ALTER TABLE peminjaman MODIFY COLUMN STATS VARCHAR(50) DEFAULT 'Belum Kembali'");
+
+        $pinjam = $this->db->where('ID_PINJAM', $id_pinjam)
+                           ->where('ID_ANGGOTA', $id_anggota)
+                           ->where('STATS', 'Belum Kembali')
+                           ->get('peminjaman')->row();
+
+        if($pinjam){
+            $this->db->set('STATS', 'Menunggu Konfirmasi Kembali')
+                     ->where('ID_PINJAM', $id_pinjam)
+                     ->update('peminjaman');
+            $this->session->set_flashdata('announce_success', 'Pengajuan pengembalian berhasil dikirim. Tunggu konfirmasi petugas.');
+        } else {
+            $this->session->set_flashdata('announce', 'Gagal mengajukan pengembalian.');
+        }
+        redirect('user/peminjaman');
+    }
+    public function profile(){
+        $this->cekLogin();
+        $id = $this->session->userdata('user_id');
+        $detail = $this->User_model->getDetail($id);
+        if(!$detail){
+            redirect('user/dashboard');
+            return;
+        }
+        $data = array(
+            'title'       => 'Profil Saya',
+            'detail'      => $detail,
+            'content_view'=> 'user/profile_user_view'
+        );
+        $this->load->view('user/template_user_view', $data);
+    }
+
+    public function editProfile(){
+        $this->cekLogin();
+        $id = $this->session->userdata('user_id');
+        $detail = $this->User_model->getDetail($id);
+        if(!$detail){
+            redirect('user/dashboard');
+            return;
+        }
+        $data = array(
+            'title'       => 'Edit Profil',
+            'detail'      => $detail,
+            'content_view'=> 'user/edit_profile_user_view'
+        );
+        $this->load->view('user/template_user_view', $data);
+    }
+
+    public function saveProfile(){
+        $this->cekLogin();
+        if(!$this->input->post('submit')){
+            redirect('user/profile');
+            return;
+        }
+
+        $this->form_validation->set_rules('fullname', 'Nama Lengkap', 'trim|required');
+        $this->form_validation->set_rules('telp', 'No. Telepon', 'trim|required|numeric');
+        $this->form_validation->set_rules('alamat', 'Alamat', 'trim|required');
+        $this->form_validation->set_rules('email', 'Email', 'trim|required|valid_email');
+
+        if($this->form_validation->run() !== true){
+            $this->session->set_flashdata('announce', strip_tags(validation_errors()));
+            redirect('user/editProfile');
+            return;
+        }
+
+        $id = $this->session->userdata('user_id');
+        $uploadData = null;
+        if(!empty($_FILES['foto']['name'])){
+            $config['upload_path']   = './assets/images/upload/anggota/';
+            $config['allowed_types'] = 'gif|jpg|jpeg|png';
+            $config['max_size']      = '2000';
+            $this->load->library('upload', $config);
+
+            if($this->upload->do_upload('foto')){
+                $uploadData = $this->upload->data();
+            } else {
+                $this->session->set_flashdata('announce', strip_tags($this->upload->display_errors()));
+                redirect('user/editProfile');
+                return;
+            }
+        }
+
+        if($this->User_model->updateProfile($id, $uploadData)){
+            $this->session->set_flashdata('announce', 'Profil berhasil diperbarui.');
+        } else {
+            $this->session->set_flashdata('announce', 'Tidak ada perubahan data atau terjadi kesalahan.');
+        }
+        redirect('user/profile');
+    }
     // ── CETAK BUKTI ────────────────────────────────────
     public function cetakBukti(){
         $this->cekLogin();

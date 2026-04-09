@@ -68,8 +68,8 @@
                                          style="height:120px; border-radius:6px; border:1px solid #ddd; object-fit:cover;">
                                     <br><small class="text-muted">Cover saat ini</small>
                                 </div>
-                                <input type="file" name="cover" id="coverInput" class="form-control" accept="image/jpg,image/jpeg,image/png,image/gif">
-                                <small class="text-muted">Kosongkan jika tidak ingin mengganti cover. Format: jpg, png, gif. Maks 2MB.</small>
+                                <input type="file" name="cover" id="coverInput" class="form-control" accept="image/*">
+                                <small class="text-muted">Kosongkan jika tidak ingin mengganti cover. Format: jpg, jpeg, png, gif, jfif. Maks 2MB.</small>
                             </div>
                         </div>
                         <div class="ln_solid"></div>

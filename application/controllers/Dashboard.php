@@ -6,6 +6,7 @@ class Dashboard extends CI_Controller {
 	public function __construct(){
 		parent::__construct();
 		$this->load->model('Dashboard_model');
+		$this->load->model('Profile_model');
 		if($this->session->userdata('logged_in') == false){
 			redirect('login?dst=dashboard');
 		}
@@ -47,15 +48,22 @@ class Dashboard extends CI_Controller {
 
 	public function profile(){
 		$uname = $this->input->get('usr');
-		$data = array(
-			'title'			=> $uname.'.s Profile',
-			'primary_view'	=> 'profile_view',
-		);
-		if($this->Dashboard_model->checkUser($uname) == true){
-			$this->load->view('template_view', $data);
-		}else{
-			$this->load->view('full_404_view');
+		if(empty($uname)){
+			$uname = $this->session->userdata('username');
 		}
+
+		$detail = $this->Profile_model->getDetailByUsername($uname);
+		if(empty($detail)){
+			$this->load->view('full_404_view');
+			return;
+		}
+
+		$data = array(
+			'title' 		=> 'Profil Saya',
+			'primary_view' 	=> 'profile/profile_view',
+			'detail' 	=> $detail,
+		);
+		$this->load->view('template_view', $data);
 	}
 
 }

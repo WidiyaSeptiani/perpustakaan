@@ -34,6 +34,44 @@ class Transaksi_model extends CI_Model {
 		return $this->db->get('peminjaman')->result();
 	}
 
+	public function getMenungguKembali(){
+		// Pastikan kolom STATS bisa menerima nilai baru
+		$this->db->query("ALTER TABLE peminjaman MODIFY COLUMN STATS VARCHAR(50) DEFAULT 'Belum Kembali'");
+
+		$this->db
+			->join('anggota','anggota.ID_ANGGOTA = peminjaman.ID_ANGGOTA','left')
+			->where('peminjaman.STATS','Menunggu Konfirmasi Kembali')
+			->order_by('peminjaman.ID_PINJAM','ASC');
+		return $this->db->get('peminjaman')->result();
+	}
+
+	public function konfirmasiKembali($id){
+		// Ambil daftar buku DULU sebelum update apapun
+		$bukuList = $this->db->where('ID_PINJAM', $id)->get('detail_pinjam')->result();
+
+		// Update detail_pinjam jadi Sudah Kembali
+		$this->db->where('ID_PINJAM', $id)->update('detail_pinjam', array(
+			'STATUS'      => 'Sudah Kembali',
+			'TGL_KEMBALI' => date('Y-m-d'),
+			'DENDA'       => 0
+		));
+
+		// Update status peminjaman
+		$this->db->where('ID_PINJAM', $id)->update('peminjaman', array('STATS' => 'Sudah Kembali'));
+
+		// Kembalikan stok buku
+		foreach($bukuList as $b){
+			$buku = $this->db->where('ID_BUKU', $b->ID_BUKU)->get('buku')->row();
+			if($buku){
+				$this->db->where('ID_BUKU', $b->ID_BUKU)->update('buku', array(
+					'QTY'    => (int)$buku->QTY + 1,
+					'KELUAR' => max(0, (int)$buku->KELUAR - 1)
+				));
+			}
+		}
+		return true;
+	}
+
 	public function approvePinjam($id){
 		// 1. Ambil daftar buku DULU sebelum update apapun
 		$bukuList = $this->db->where('ID_PINJAM', $id)->get('detail_pinjam')->result();
@@ -59,8 +97,10 @@ class Transaksi_model extends CI_Model {
 	}
 
 	public function tolakPinjam($id){
-		$this->db->where('ID_PINJAM', $id)->update('peminjaman', array('STATS' => 'Ditolak'));
-		$this->db->where('ID_PINJAM', $id)->update('detail_pinjam', array('STATUS' => 'Ditolak'));
+		// Hapus detail_pinjam terlebih dahulu karena foreign key
+		$this->db->where('ID_PINJAM', $id)->delete('detail_pinjam');
+		// Kemudian hapus peminjaman
+		$this->db->where('ID_PINJAM', $id)->delete('peminjaman');
 		return $this->db->affected_rows() > 0;
 	}
 

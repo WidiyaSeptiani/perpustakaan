@@ -17,6 +17,8 @@ function badgeStatus($status){
             return '<span style="background:#fef9e7;color:#d97706;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;"><i class="fa fa-clock-o"></i> Menunggu Persetujuan</span>';
         case 'Belum Kembali':
             return '<span style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;"><i class="fa fa-arrow-up"></i> Dipinjam</span>';
+        case 'Menunggu Konfirmasi Kembali':
+            return '<span style="background:#fff3e0;color:#e65100;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;"><i class="fa fa-hourglass-half"></i> Menunggu Konfirmasi Kembali</span>';
         case 'Sudah Kembali':
             return '<span style="background:#e3f2fd;color:#1565c0;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;"><i class="fa fa-check"></i> Dikembalikan</span>';
         case 'Ditolak':
@@ -41,6 +43,13 @@ function badgeStatus($status){
         </div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
             <?php echo badgeStatus($first->STATS) ?>
+            <?php if($first->STATS == 'Belum Kembali'): ?>
+            <a href="<?php echo base_url()?>user/ajukanKembali?id=<?php echo $id_pinjam ?>"
+               class="btn btn-warning btn-xs"
+               onclick="return confirm('Ajukan pengembalian buku ini?')">
+                <i class="fa fa-arrow-down"></i> Ajukan Pengembalian
+            </a>
+            <?php endif; ?>
             <?php if($first->STATS == 'Belum Kembali' || $first->STATS == 'Sudah Kembali'): ?>
             <a href="<?php echo base_url()?>user/cetakBukti?id=<?php echo $id_pinjam ?>" target="_blank" class="btn btn-default btn-xs">
                 <i class="fa fa-print"></i> Cetak Bukti
@@ -52,6 +61,10 @@ function badgeStatus($status){
     <?php if($first->STATS == 'Menunggu Persetujuan'): ?>
     <div style="background:#fef9e7; border-radius:8px; padding:10px 14px; margin-bottom:12px; font-size:13px; color:#92400e;">
         <i class="fa fa-info-circle"></i> Permintaan peminjaman Anda sedang menunggu persetujuan dari petugas perpustakaan.
+    </div>
+    <?php elseif($first->STATS == 'Menunggu Konfirmasi Kembali'): ?>
+    <div style="background:#fff3e0; border-radius:8px; padding:10px 14px; margin-bottom:12px; font-size:13px; color:#e65100;">
+        <i class="fa fa-hourglass-half"></i> Pengajuan pengembalian Anda sedang menunggu konfirmasi dari petugas perpustakaan.
     </div>
     <?php elseif($first->STATS == 'Ditolak'): ?>
     <div style="background:#fef2f2; border-radius:8px; padding:10px 14px; margin-bottom:12px; font-size:13px; color:#991b1b;">
@@ -74,7 +87,7 @@ function badgeStatus($status){
         <tbody>
         <?php foreach($items as $item): ?>
             <?php
-                $batas     = date('Y-m-d', strtotime('+7 day', strtotime($item->TGL_PINJAM)));
+                $batas     = !empty($item->TGL_BATAS_KEMBALI) ? $item->TGL_BATAS_KEMBALI : date('Y-m-d', strtotime('+7 day', strtotime($item->TGL_PINJAM)));
                 $terlambat = ($item->STATUS_DETAIL == 'Belum Kembali' && strtotime(date('Y-m-d')) > strtotime($batas));
             ?>
             <tr>

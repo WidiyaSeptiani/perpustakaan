@@ -24,6 +24,10 @@ class User_model extends CI_Model {
     }
 
     public function cekEmail($email){
+        // Pastikan kolom EMAIL ada
+        if(!$this->db->field_exists('EMAIL', 'anggota')){
+            return false; // Jika belum ada kolom, anggap email belum terdaftar
+        }
         return $this->db->where('EMAIL', $email)->get('anggota')->num_rows() > 0;
     }
 
@@ -40,18 +44,30 @@ class User_model extends CI_Model {
         $data = array(
             'ID_ANGGOTA' => $id,
             'FULL_NAME'  => $this->input->post('nama'),
-            'TMP_LAHIR'  => '-',
-            'TGL_LAHIR'  => date('Y-m-d'),
-            'GENDER'     => 'L',
-            'TELP'       => '-',
-            'ALAMAT'     => '-',
+            'TMP_LAHIR'  => $this->input->post('tmp_lahir') ?: '-',
+            'TGL_LAHIR'  => $this->input->post('tgl_lahir') ?: date('Y-m-d'),
+            'GENDER'     => $this->input->post('gender') ?: 'L',
+            'TELP'       => $this->input->post('telp') ?: '-',
+            'ALAMAT'     => $this->input->post('alamat') ?: '-',
             'EMAIL'      => $this->input->post('email'),
             'PASSWORD'   => md5($this->input->post('password')),
             'FOTO'       => 'default.png',
             'D_CREATED'  => date('Ymd')
         );
+
+        // Jika kolom ID_ADMIN ada dan NOT NULL, isi dengan nilai default
+        if($this->db->field_exists('ID_ADMIN', 'anggota')){
+            $data['ID_ADMIN'] = '-';
+        }
+
         $this->db->insert('anggota', $data);
         if($this->db->affected_rows() > 0) return $id;
+
+        // Coba tanpa ID_ADMIN jika gagal
+        unset($data['ID_ADMIN']);
+        $this->db->insert('anggota', $data);
+        if($this->db->affected_rows() > 0) return $id;
+
         return false;
     }
 
@@ -81,7 +97,7 @@ class User_model extends CI_Model {
     }
 
     public function getPeminjamanUser($id_anggota){
-        $this->db->select('peminjaman.*, detail_pinjam.ID_DIPINJAM, detail_pinjam.ID_BUKU, detail_pinjam.TGL_KEMBALI, detail_pinjam.STATUS as STATUS_DETAIL, detail_pinjam.DENDA, buku.TITLE, buku.AUTHOR, buku.COVER')
+        $this->db->select('peminjaman.*, detail_pinjam.ID_DIPINJAM, detail_pinjam.ID_BUKU, detail_pinjam.TGL_KEMBALI, detail_pinjam.STATUS as STATUS_DETAIL, detail_pinjam.DENDA, buku.TITLE, buku.AUTHOR')
             ->join('detail_pinjam','detail_pinjam.ID_PINJAM = peminjaman.ID_PINJAM','inner')
             ->join('buku','buku.ID_BUKU = detail_pinjam.ID_BUKU','left')
             ->where('peminjaman.ID_ANGGOTA', $id_anggota)
@@ -95,8 +111,26 @@ class User_model extends CI_Model {
                         ->get('peminjaman')->row();
     }
 
+    public function getDetail($id){
+        return $this->db->where('ID_ANGGOTA', $id)->get('anggota')->row();
+    }
+
+    public function updateProfile($id, $foto = null){
+        $data = array(
+            'FULL_NAME' => $this->input->post('fullname'),
+            'EMAIL'     => $this->input->post('email'),
+            'TELP'      => $this->input->post('telp'),
+            'ALAMAT'    => $this->input->post('alamat')
+        );
+        if($foto && !empty($foto['file_name'])){
+            $data['FOTO'] = $foto['file_name'];
+        }
+        $this->db->where('ID_ANGGOTA', $id)->update('anggota', $data);
+        return $this->db->affected_rows() > 0;
+    }
+
     public function getDetailBukuPinjam($id_pinjam){
-        return $this->db->select('detail_pinjam.*, buku.TITLE, buku.AUTHOR, buku.COVER')
+        return $this->db->select('detail_pinjam.*, buku.TITLE, buku.AUTHOR')
                         ->join('buku','buku.ID_BUKU = detail_pinjam.ID_BUKU','left')
                         ->where('detail_pinjam.ID_PINJAM', $id_pinjam)
                         ->get('detail_pinjam')->result();

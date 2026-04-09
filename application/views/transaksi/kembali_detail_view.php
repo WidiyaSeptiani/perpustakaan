@@ -26,7 +26,7 @@
     <tbody>
     <?php $no = 1; foreach($buku as $bk): ?>
         <?php
-            $dl    = strtotime('+7 day', strtotime($detail->TGL_PINJAM));
+            $dl    = strtotime(!empty($detail->TGL_BATAS_KEMBALI) ? $detail->TGL_BATAS_KEMBALI : date('Y-m-d', strtotime('+7 day', strtotime($detail->TGL_PINJAM))));
             $now   = time();
             $denda = 0;
             $info  = '';

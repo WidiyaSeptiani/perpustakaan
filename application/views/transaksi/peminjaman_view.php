@@ -64,7 +64,51 @@
     </div>
     <?php endif; ?>
 
-    <!-- 2. PEMINJAMAN AKTIF + TOMBOL KEMBALIKAN -->
+    <!-- 2. MENUNGGU KONFIRMASI KEMBALI -->
+    <?php if(!empty($menungguKembaliList)): ?>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="x_panel" style="border-left:4px solid #e65100;">
+                <div class="x_title">
+                    <h2><i class="fa fa-hourglass-half" style="color:#e65100;"></i> Permintaan Pengembalian
+                        <span class="badge" style="background:#e65100;color:#fff;"><?php echo count($menungguKembaliList) ?></span>
+                    </h2>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="x_content">
+                    <table class="table table-striped table-bordered">
+                        <thead>
+                            <tr>
+                                <th>No</th><th>Kode</th><th>Nama Anggota</th>
+                                <th>Tgl Pinjam</th><th>Jml Buku</th><th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <?php $no=1; foreach($menungguKembaliList as $m): ?>
+                            <tr>
+                                <td><?php echo $no++ ?></td>
+                                <td><?php echo $m->ID_PINJAM ?></td>
+                                <td><?php echo $m->FULL_NAME ?></td>
+                                <td><?php echo date('d M Y', strtotime($m->TGL_PINJAM)) ?></td>
+                                <td><?php echo $m->JML_BUKU ?></td>
+                                <td>
+                                    <a href="<?php echo base_url()?>peminjaman/konfirmasiKembali?id=<?php echo $m->ID_PINJAM ?>"
+                                       class="btn btn-success btn-xs"
+                                       onclick="return confirm('Konfirmasi pengembalian buku ini?')">
+                                        <i class="fa fa-check"></i> Konfirmasi Kembali
+                                    </a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php endif; ?>
+
+    <!-- 3. PEMINJAMAN AKTIF + TOMBOL KEMBALIKAN -->
     <?php if(!empty($aktifList)): ?>
     <div class="row">
         <div class="col-md-12">
@@ -85,14 +129,15 @@
                         </thead>
                         <tbody>
                         <?php $no=1; foreach($aktifList as $a): ?>
-                            <?php $terlambat = strtotime(date('Y-m-d')) > strtotime('+7 day', strtotime($a->TGL_PINJAM)); ?>
+                            <?php $batas = !empty($a->TGL_BATAS_KEMBALI) ? $a->TGL_BATAS_KEMBALI : date('Y-m-d', strtotime('+7 day', strtotime($a->TGL_PINJAM))); ?>
+                            <?php $terlambat = strtotime(date('Y-m-d')) > strtotime($batas); ?>
                             <tr>
                                 <td><?php echo $no++ ?></td>
                                 <td><?php echo $a->ID_PINJAM ?></td>
                                 <td><?php echo $a->FULL_NAME ?></td>
                                 <td><?php echo date('d M Y', strtotime($a->TGL_PINJAM)) ?></td>
                                 <td style="color:<?php echo $terlambat?'#dc2626':'#16a34a' ?>;font-weight:600;">
-                                    <?php echo date('d M Y', strtotime('+7 day', strtotime($a->TGL_PINJAM))) ?>
+                                    <?php echo date('d M Y', strtotime($batas)) ?>
                                     <?php if($terlambat) echo '<small> (Terlambat)</small>'; ?>
                                 </td>
                                 <td><?php echo $a->JML_BUKU ?></td>
@@ -144,13 +189,13 @@
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label>Tanggal Pinjam</label>
-                                    <input name="tbDateStart" class="form-control" value="<?php echo date('Y-m-d') ?>" readonly>
+                                    <input type="date" name="tbDateStart" class="form-control" value="<?php echo date('Y-m-d') ?>">
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label>Batas Kembali</label>
-                                    <input name="tbDateEnd" class="form-control" value="<?php echo date('Y-m-d', strtotime('+7 day')) ?>" readonly>
+                                    <input type="date" name="tbDateEnd" class="form-control" value="<?php echo date('Y-m-d', strtotime('+7 day')) ?>">
                                 </div>
                             </div>
                             <div class="col-md-6">

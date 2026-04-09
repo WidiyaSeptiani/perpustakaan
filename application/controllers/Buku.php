@@ -40,8 +40,12 @@ class Buku extends CI_Controller {
 				$cover      = 'no-image.png';
 
 				if(!empty($_FILES['cover']['name'])){
-					$config['upload_path']   = './assets/images/upload/buku/';
-					$config['allowed_types'] = 'jpg|jpeg|png|gif';
+					$upload_path = './assets/images/upload/buku/';
+					if(!is_dir($upload_path)){
+						mkdir($upload_path, 0755, true);
+					}
+					$config['upload_path']   = $upload_path;
+					$config['allowed_types'] = 'jpg|jpeg|png|gif|jfif';
 					$config['max_size']      = '2000';
 					$config['file_name']     = 'buku_'.time();
 					$this->load->library('upload', $config);
@@ -78,8 +82,12 @@ class Buku extends CI_Controller {
 			if ($this->form_validation->run() == true) {
 				$cover = null;
 				if(!empty($_FILES['cover']['name'])){
-					$config['upload_path']   = './assets/images/upload/buku/';
-					$config['allowed_types'] = 'jpg|jpeg|png|gif';
+					$upload_path = './assets/images/upload/buku/';
+					if(!is_dir($upload_path)){
+						mkdir($upload_path, 0755, true);
+					}
+					$config['upload_path']   = $upload_path;
+					$config['allowed_types'] = 'jpg|jpeg|png|gif|jfif';
 					$config['max_size']      = '2000';
 					$config['file_name']     = 'buku_'.time();
 					$this->load->library('upload', $config);

@@ -32,6 +32,8 @@
         .input-icon { position: relative; }
         .input-icon i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #aaa; font-size: 14px; }
         .input-icon input, .input-icon select { padding-left: 36px; }
+        .input-icon textarea { padding-left: 36px; padding-top: 10px; }
+        .input-icon i.icon-top { top: 14px; transform: none; }
         .form-control {
             border-radius: 8px; height: 44px; font-size: 14px;
             border: 1px solid #dde1e7; width: 100%; padding: 0 12px;
@@ -129,8 +131,8 @@
             <div class="form-group">
                 <label>Alamat</label>
                 <div class="input-icon">
-                    <i class="fa fa-home"></i>
-                    <input type="text" name="alamat" class="form-control" placeholder="Alamat lengkap">
+                    <i class="fa fa-home icon-top"></i>
+                    <textarea name="alamat" class="form-control" placeholder="Alamat lengkap" rows="3" style="height:auto; padding-left:36px; padding-top:10px;"></textarea>
                 </div>
             </div>
 

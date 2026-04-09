@@ -61,13 +61,18 @@ class Peminjaman_model extends CI_Model {
             }
         }
 
+        if(!$this->db->field_exists('TGL_BATAS_KEMBALI', 'peminjaman')){
+            $this->db->query("ALTER TABLE peminjaman ADD COLUMN TGL_BATAS_KEMBALI DATE DEFAULT NULL");
+        }
+
         $pinjam = array(
-            'ID_PINJAM'     => $this->input->post('tbBrwCode'),
-            'ID_ANGGOTA'    => $this->input->post('slcAgta'),
-            'ID_ADMIN'      => $this->getPtgID(),
-            'TGL_PINJAM'    => $this->input->post('tbDateStart'),
-            'JML_BUKU'      => $buku,
-            'STATS'         => 'Belum Kembali'
+            'ID_PINJAM'        => $this->input->post('tbBrwCode'),
+            'ID_ANGGOTA'       => $this->input->post('slcAgta'),
+            'ID_ADMIN'         => $this->getPtgID(),
+            'TGL_PINJAM'       => $this->input->post('tbDateStart'),
+            'TGL_BATAS_KEMBALI'=> $this->input->post('tbDateEnd') ?: date('Y-m-d', strtotime('+7 day')),
+            'JML_BUKU'         => $buku,
+            'STATS'            => 'Belum Kembali'
         );
         $this->db->insert('peminjaman', $pinjam);
 

@@ -93,6 +93,9 @@
         <a href="<?php echo base_url()?>user/dashboard" class="<?php echo $title=='Dashboard'?'active':'' ?>">
             <i class="fa fa-home"></i> Dashboard
         </a>
+        <a href="<?php echo base_url()?>user/profile" class="<?php echo $title=='Profil Saya' || $title=='Edit Profil' ?'active':'' ?>">
+            <i class="fa fa-user"></i> Profil Saya
+        </a>
         <a href="<?php echo base_url()?>user/katalog" class="<?php echo $title=='Katalog Buku'?'active':'' ?>">
             <i class="fa fa-th-large"></i> Katalog Buku
         </a>

@@ -19,19 +19,18 @@
             background: #fff; border-radius: 18px;
             width: 100%; max-width: 420px;
             box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-            overflow: hidden;
         }
         .card-header {
             background: linear-gradient(135deg, #0f4c81, #1a73e8);
             padding: 28px 32px 24px;
             text-align: center; color: #fff;
+            border-radius: 18px 18px 0 0;
         }
         .card-header i { font-size: 36px; margin-bottom: 8px; display: block; }
         .card-header h4 { font-size: 20px; font-weight: 700; margin: 0 0 2px; }
         .card-header p { font-size: 13px; opacity: 0.8; margin: 0; }
         .card-body { padding: 28px 32px 32px; }
 
-        /* Tabs */
         .tabs {
             display: flex; background: #f0f4ff;
             border-radius: 10px; padding: 4px; margin-bottom: 24px;
@@ -60,6 +59,9 @@
             border: 1.5px solid #e0e4ef; font-size: 14px;
             padding: 0 14px; transition: border-color 0.2s;
             background: #fafbff;
+        }
+        textarea.form-control {
+            height: auto; padding: 12px 14px; resize: vertical;
         }
         .form-control:focus {
             border-color: #1a73e8; outline: none;
@@ -134,7 +136,6 @@
         <!-- FORM REGISTER -->
         <div id="form-register" class="form-section">
             <form method="post" action="<?php echo base_url()?>user/doRegister">
-                <input type="hidden" name="do_register" value="1">
                 <div class="form-group">
                     <label>Nama Lengkap</label>
                     <input type="text" name="nama" class="form-control" placeholder="Nama lengkap" required>
@@ -144,6 +145,10 @@
                     <input type="email" name="email" class="form-control" placeholder="email@contoh.com" required>
                 </div>
                 <div class="form-group">
+                    <label>Alamat</label>
+                    <textarea name="alamat" class="form-control" placeholder="Alamat lengkap" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
                     <label>Password</label>
                     <input type="password" name="password" class="form-control" placeholder="Min. 6 karakter" required>
                 </div>
@@ -151,7 +156,7 @@
                     <label>Konfirmasi Password</label>
                     <input type="password" name="cpassword" class="form-control" placeholder="Ulangi password" required>
                 </div>
-                <button type="submit" class="btn-submit">Daftar & Masuk</button>
+                <button type="submit" name="register" class="btn-submit">Daftar & Masuk</button>
             </form>
         </div>
 

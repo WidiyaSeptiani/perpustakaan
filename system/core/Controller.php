@@ -6,7 +6,7 @@
  *
  * This content is released under the MIT License (MIT)
  *
- * Copyright (c) 2014 - 2017, British Columbia Institute of Technology
+ * Copyright (c) 2019 - 2022, CodeIgniter Foundation
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -29,8 +29,9 @@
  * @package	CodeIgniter
  * @author	EllisLab Dev Team
  * @copyright	Copyright (c) 2008 - 2014, EllisLab, Inc. (https://ellislab.com/)
- * @copyright	Copyright (c) 2014 - 2017, British Columbia Institute of Technology (http://bcit.ca/)
- * @license	http://opensource.org/licenses/MIT	MIT License
+ * @copyright	Copyright (c) 2014 - 2019, British Columbia Institute of Technology (https://bcit.ca/)
+ * @copyright	Copyright (c) 2019 - 2022, CodeIgniter Foundation (https://codeigniter.com/)
+ * @license	https://opensource.org/licenses/MIT	MIT License
  * @link	https://codeigniter.com
  * @since	Version 1.0.0
  * @filesource
@@ -47,9 +48,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
  * @subpackage	Libraries
  * @category	Libraries
  * @author		EllisLab Dev Team
- * @link		https://codeigniter.com/user_guide/general/controllers.html
+ * @link		https://codeigniter.com/userguide3/general/controllers.html
  */
- #[\AllowDynamicProperties]
 class CI_Controller {
 
 	/**
@@ -58,6 +58,118 @@ class CI_Controller {
 	 * @var	object
 	 */
 	private static $instance;
+
+	/**
+	 * CI_Loader
+	 *
+	 * @var	CI_Loader
+	 */
+	public $load;
+
+	/**
+	 * CI_Benchmark
+	 *
+	 * @var	CI_Benchmark
+	 */
+	public $benchmark;
+
+	/**
+	 * CI_Hooks
+	 *
+	 * @var	CI_Hooks
+	 */
+	public $hooks;
+
+	/**
+	 * CI_Config
+	 *
+	 * @var	CI_Config
+	 */
+	public $config;
+
+	/**
+	 * CI_Log
+	 *
+	 * @var	CI_Log
+	 */
+	public $log;
+
+	/**
+	 * CI_UTF8
+	 *
+	 * @var	CI_UTF8
+	 */
+	public $utf8;
+
+	/**
+	 * CI_URI
+	 *
+	 * @var	CI_URI
+	 */
+	public $uri;
+
+	/**
+	 * CI_Exceptions
+	 *
+	 * @var	CI_Exceptions
+	 */
+	public $exceptions;
+
+	/**
+	 * CI_Router
+	 *
+	 * @var	CI_Router
+	 */
+	public $router;
+
+	/**
+	 * CI_Output
+	 *
+	 * @var	CI_Output
+	 */
+	public $output;
+
+	/**
+	 * CI_Security
+	 *
+	 * @var	CI_Security
+	 */
+	public $security;
+
+	/**
+	 * CI_Input
+	 *
+	 * @var	CI_Input
+	 */
+	public $input;
+
+	/**
+	 * CI_Language
+	 *
+	 * @var	CI_Language
+	 */
+	public $lang;
+
+	/**
+	 * Database
+	 *
+	 * @var	CI_DB
+	 */
+	public $db;
+
+	/**
+	 * Form Validation
+	 *
+	 * @var	CI_Form_validation
+	 */
+	public $form_validation;
+
+	/**
+	 * Session
+	 *
+	 * @var	CI_Session
+	 */
+	public $session;
 
 	/**
 	 * Class constructor

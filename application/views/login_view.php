@@ -66,8 +66,8 @@
         <div id="form-login" class="form-section active">
             <form method="post" action="<?php echo base_url()?>login/dologin">
                 <div class="form-group">
-                    <label>Username / Email</label>
-                    <input type="text" name="username" class="form-control" placeholder="Username atau email" required>
+                    <label>Email / Username</label>
+                    <input type="text" name="username" class="form-control" placeholder="Email (anggota) atau username (admin)" required>
                 </div>
                 <div class="form-group">
                     <label>Password</label>
@@ -75,13 +75,12 @@
                 </div>
                 <button type="submit" name="login" value="1" class="btn-submit">Masuk</button>
             </form>
-            <p class="hint">Admin &amp; petugas: gunakan username. Anggota: gunakan email atau ID anggota.</p>
+            <p class="hint">Anggota: gunakan email. Admin &amp; petugas: gunakan username.</p>
         </div>
 
         <!-- REGISTER (hanya anggota) -->
         <div id="form-register" class="form-section">
             <form method="post" action="<?php echo base_url()?>user/doRegister">
-                <input type="hidden" name="do_register" value="1">
                 <div class="form-group">
                     <label>Nama Lengkap</label>
                     <input type="text" name="nama" class="form-control" placeholder="Nama lengkap" required>
@@ -91,6 +90,10 @@
                     <input type="email" name="email" class="form-control" placeholder="email@contoh.com" required>
                 </div>
                 <div class="form-group">
+                    <label>Alamat</label>
+                    <textarea name="alamat" class="form-control" placeholder="Alamat lengkap" rows="3" style="height:auto;padding:10px 12px;" required></textarea>
+                </div>
+                <div class="form-group">
                     <label>Password</label>
                     <input type="password" name="password" class="form-control" placeholder="Min. 6 karakter" required>
                 </div>
@@ -98,7 +101,7 @@
                     <label>Konfirmasi Password</label>
                     <input type="password" name="cpassword" class="form-control" placeholder="Ulangi password" required>
                 </div>
-                <button type="submit" class="btn-submit"><i class="fa fa-user-plus"></i> Daftar &amp; Masuk</button>
+                <button type="submit" name="register" class="btn-submit"><i class="fa fa-user-plus"></i> Daftar &amp; Masuk</button>
             </form>
             <p class="hint">Pendaftaran hanya untuk anggota. Admin &amp; petugas didaftarkan oleh administrator.</p>
         </div>

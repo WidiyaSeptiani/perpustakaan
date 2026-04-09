@@ -42,7 +42,7 @@
                             <tr>
                                 <td><?php echo $no++ ?></td>
                                 <td><?php echo $row->ID_ANGGOTA ?></td>
-                                <td><?php echo $row->FULL_NAME ?></td>
+                                <td><a href="<?php echo base_url() ?>anggota/detail?idtf=<?php echo $row->ID_ANGGOTA ?>"><?php echo $row->FULL_NAME ?></a></td>
                                 <td><?php echo isset($row->EMAIL) && $row->EMAIL ? $row->EMAIL : '<span style="color:#bbb;">-</span>' ?></td>
                                 <td><?php echo $row->D_CREATED ? date('d/m/Y', strtotime($row->D_CREATED)) : '-' ?></td>
                                 <td>
@@ -54,6 +54,9 @@
                                 </td>
                                 <?php if($this->session->userdata('role')=='superadmin'): ?>
                                 <td>
+                                    <a href="<?php echo base_url() ?>anggota/detail?idtf=<?php echo $row->ID_ANGGOTA ?>" class="btn btn-info btn-xs">
+                                        <i class="fa fa-eye"></i> Detail
+                                    </a>
                                     <button onclick="hapusAnggota('<?php echo $row->ID_ANGGOTA ?>')" class="btn btn-danger btn-xs">
                                         <i class="fa fa-trash"></i> Hapus
                                     </button>

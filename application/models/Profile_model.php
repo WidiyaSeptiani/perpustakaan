@@ -7,6 +7,10 @@ class Profile_model extends CI_Model {
 		return $this->db->where('ID_ADMIN', $id)->get('admin')->row();
 	}
 
+	public function getDetailByUsername($username){
+		return $this->db->where('USERNAME', $username)->get('admin')->row();
+	}
+
 	public function update($id, $foto){
 		$dat = array(
 			'FULLNAME'	=> $this->input->post('fullname'),

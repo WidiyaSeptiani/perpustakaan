@@ -66,3 +66,4 @@ $route['user/cetakBukti']  = 'User/cetakBukti';
 $route['user/ulasan']      = 'User/ulasan';
 $route['user/ulasanBuku']  = 'User/ulasanBuku';
 $route['user/pinjam']      = 'User/pinjam';
+$route['user/ajukanKembali'] = 'User/ajukanKembali';

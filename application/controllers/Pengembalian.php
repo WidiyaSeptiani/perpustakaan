@@ -12,13 +12,26 @@ class Pengembalian extends CI_Controller {
 	}
 
 	public function index(){
+		$this->load->model('Transaksi_model');
 		$data = array(
-			'title'			=> 'Pengembalian',
-			'primary_view'	=> 'transaksi/pengembalian_view',
-			'total'			=> $this->Pengembalian_model->getCount(),
-			'datas'			=> $this->Pengembalian_model->getList()
+			'title'				=> 'Pengembalian',
+			'primary_view'		=> 'transaksi/pengembalian_view',
+			'total'				=> $this->Pengembalian_model->getCount(),
+			'datas'				=> $this->Pengembalian_model->getList(),
+			'menungguKembaliList' => $this->Transaksi_model->getMenungguKembali()
 		);
 		$this->load->view('template_view', $data);
+	}
+
+	public function konfirmasiKembali(){
+		$this->load->model('Transaksi_model');
+		$id = $this->input->get('id');
+		if($this->Transaksi_model->konfirmasiKembali($id)){
+			$this->session->set_flashdata('announce', 'Pengembalian berhasil dikonfirmasi');
+		} else {
+			$this->session->set_flashdata('announce', 'Gagal mengkonfirmasi pengembalian');
+		}
+		redirect('pengembalian');
 	}
 
 	public function det(){

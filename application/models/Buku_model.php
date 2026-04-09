@@ -4,6 +4,14 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 class Buku_model extends CI_Model {
 
 	public function insert($id_petugas, $cover = 'no-image.png'){
+		// Pastikan kolom COVER ada
+		if(!$this->db->field_exists('COVER', 'buku')){
+			$this->db->query("ALTER TABLE buku ADD COLUMN COVER VARCHAR(255) DEFAULT 'no-image.png'");
+		}
+		// Pastikan kolom KATEGORI ada jika diperlukan
+		if($this->input->post('kategori') != '' && !$this->db->field_exists('KATEGORI', 'buku')){
+			$this->db->query("ALTER TABLE buku ADD COLUMN KATEGORI VARCHAR(100) DEFAULT NULL");
+		}
 		$data = array(
 			'ID_BUKU'	=> $this->generateID(),
 			'ID_ADMIN'	=> $id_petugas,
@@ -23,6 +31,14 @@ class Buku_model extends CI_Model {
 	}
 
 	public function update($id, $cover = null){
+		// Pastikan kolom COVER ada
+		if(!$this->db->field_exists('COVER', 'buku')){
+			$this->db->query("ALTER TABLE buku ADD COLUMN COVER VARCHAR(255) DEFAULT 'no-image.png'");
+		}
+		// Pastikan kolom KATEGORI ada jika diperlukan
+		if($this->input->post('kategori') != '' && !$this->db->field_exists('KATEGORI', 'buku')){
+			$this->db->query("ALTER TABLE buku ADD COLUMN KATEGORI VARCHAR(100) DEFAULT NULL");
+		}
 		$data = array(
 			'TITLE'		=> $this->input->post('judul'),
 			'AUTHOR'	=> $this->input->post('penulis'),

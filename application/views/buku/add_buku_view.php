@@ -55,8 +55,8 @@
                         <div class="form-group">
                             <label class="control-label col-md-3 col-sm-3 col-xs-12">Cover Buku</label>
                             <div class="col-md-6 col-sm-6 col-xs-12">
-                                <input type="file" name="cover" id="coverInput" class="form-control" accept="image/jpg,image/jpeg,image/png,image/gif">
-                                <small class="text-muted">Opsional. Format: jpg, png, gif. Maks 2MB.</small>
+                                <input type="file" name="cover" id="coverInput" class="form-control" accept="image/*">
+                                <small class="text-muted">Opsional. Format: jpg, jpeg, png, gif, jfif. Maks 2MB.</small>
                                 <div id="previewBox" style="display:none; margin-top:10px;">
                                     <img id="coverPreview" src="#" style="height:120px; border-radius:6px; border:1px solid #ddd;">
                                 </div>

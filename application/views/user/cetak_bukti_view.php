@@ -37,7 +37,7 @@
     <table class="info-table">
         <tr><td>Kode Peminjaman</td><td>: <strong><?php echo $pinjam->ID_PINJAM ?></strong></td></tr>
         <tr><td>Tanggal Pinjam</td><td>: <?php echo date('d M Y', strtotime($pinjam->TGL_PINJAM)) ?></td></tr>
-        <tr><td>Batas Kembali</td><td>: <?php echo date('d M Y', strtotime('+7 day', strtotime($pinjam->TGL_PINJAM))) ?></td></tr>
+        <tr><td>Batas Kembali</td><td>: <?php echo date('d M Y', strtotime(!empty($pinjam->TGL_BATAS_KEMBALI) ? $pinjam->TGL_BATAS_KEMBALI : date('Y-m-d', strtotime('+7 day', strtotime($pinjam->TGL_PINJAM))))) ?></td></tr>
         <?php if($sudahKembali): ?>
         <?php
             // Ambil tanggal kembali dari buku pertama
